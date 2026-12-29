@@ -12,5 +12,5 @@
 ## 사용한 자료
 - 타일: [Dungeon Crawl Stone Soup tiles](https://github.com/crawl/tiles) (CC0)
 - 글꼴: 갈무리, 나눔명조 (SIL OFL 1.1)
-- 효과음: opengameart.org의 CC0 녹음
+- 효과음: opengameart.org의 CC0 녹음 (낚시꾼의 릴과 물소리 포함)
 - 로커 곡: [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), [Emilyguitar](https://github.com/sfzinstruments/karoryfer.emilyguitar), [Growlybass](https://github.com/sfzinstruments/karoryfer.growlybass) (CC0)
