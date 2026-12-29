@@ -155,3 +155,6 @@ button:focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
 #hud.ulx #menu,#hud.ulx #mapb,#hud.ulx #mini,#hud.ulx #chips,#hud.ulx #toast,#hud.ulx #zone,#hud.ulx #use{opacity:0!important;pointer-events:none}
 #hud.ulx~#toast,#hud.ulx~#zone{opacity:0!important}
 @media(orientation:landscape) and (max-height:560px){#ult{left:22px!important;top:30px!important}}
+.sa{--st:calc(env(safe-area-inset-top,0px) + 12px)}.sa,.sa body{height:var(--vh)}.sa body{position:relative}
+.sa #cv,.sa #hud,.sa #load,.sa #black,.sa #title,.sa #panel,.sa #modal{position:absolute;bottom:auto;height:var(--vh)}.sa #amap,.sa #apath{position:absolute;top:calc(var(--vh)/2)}
+@media(orientation:landscape){.sa{--st:env(safe-area-inset-top,0px)}}
