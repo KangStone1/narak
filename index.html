@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나락</title>
+<meta name="description" content="휴대폰에서 즐기는 도트 핵앤슬래시. 열두 직업으로 몰려오는 마물을 쓸어버리세요.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#08050a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나락">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="fonts.css?v=2612291247">
+<link rel="stylesheet" href="style.css?v=2612291247">
+<style>#cr{display:none;position:fixed;left:0;right:0;bottom:calc(3px + env(safe-area-inset-bottom,0px));text-align:center;font:10px/1.2 system-ui,sans-serif;color:#cbbccb;z-index:60;pointer-events:none}#title:not([hidden])~#cr{display:block}#orig{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:9999;padding:12px;background:#1a0d16;border:1px solid #ff4da0;color:#fff;font:14px/1.5 system-ui,sans-serif;text-align:center}#orig a{color:#ff9ccc}</style>
+</head>
+<body>
+<canvas id="cv" aria-label="게임 화면"></canvas>
+<canvas id="amap" aria-hidden="true"></canvas>
+<canvas id="apath" aria-hidden="true"></canvas>
+<div id="load"><b>나락</b><span>그래픽을 불러오는 중</span></div>
+<div id="hud" hidden>
+  <div id="stat"><button id="pface" aria-label="장비 열기"><i></i><b id="lv">1</b></button>
+    <div id="bars"><div class="bar hp"><i id="hpb"></i><span id="hpt"></span></div><div class="bar mp"><i id="mpb"></i><span id="mpt"></span></div><div id="chips"></div></div></div>
+  <div id="tr"><canvas id="mini" width="112" height="112" aria-label="작은 지도"></canvas>
+    <div id="menu"><button data-p="bag" aria-label="장비">가방<em></em></button><button data-p="skill" aria-label="스킬">스킬<em></em></button><button data-p="world" aria-label="구역 이동">구역</button><button data-p="set" aria-label="설정">설정</button></div><button id="mapb" aria-label="화면 위 큰 지도 켜기/끄기">지도 끔</button></div>
+  <div id="boss" hidden><span></span><div><i></i></div></div>
+  <div id="siege" hidden></div>
+  <div id="joy" hidden><i></i></div>
+  <div id="acts"></div>
+  <button id="use" hidden></button>
+  <div id="xp"><i></i></div>
+</div>
+<div id="zone"></div><div id="toast" role="status"></div><div id="got"></div>
+<div id="title" hidden></div>
+<div id="panel" hidden></div>
+<div id="modal" hidden></div>
+<div id="cr">© 2026 KangStone1. 무단 복제·재배포 금지</div>
+<div id="black"></div>
+<script src="js/assets.js?v=2612291247"></script>
+<script src="js/sfx.js?v=2612291247"></script>
+<script src="js/rock.js?v=2612291247"></script>
+<script src="js/game.js?v=2612291247"></script>
+</body>
+</html>
