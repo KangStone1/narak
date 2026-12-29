@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
 #pface b{position:absolute;right:-5px;bottom:-6px;min-width:22px;height:20px;padding:0 4px;background:#0a0609;border:1px solid var(--brz);font-size:12px;line-height:18px;text-align:center;color:#ffe27a}
 #bars{flex:1;display:grid;gap:3px;align-content:start}
 .bar{position:relative;height:17px;background:#0a0609;border:1px solid #5d4540;overflow:hidden}.bar i{position:absolute;inset:1px;transform-origin:0 0;will-change:transform}
-.hp i{background:linear-gradient(#ff5a5a,#b01228 55%,#7c0a1c)}.mp i{background:linear-gradient(#6fa8ff,#2450c8 55%,#15307c)}.bar.mp{height:14px}
+.hp i{background:linear-gradient(#ff5a5a,#b01228 55%,#7c0a1c)}.mp i{background:linear-gradient(#6fa8ff,#2450c8 55%,#15307c)}.bar.mp{height:14px}.mh i{background:linear-gradient(#ffd07a,#d8861c 55%,#8a4a0c)}.mh.ft i{background:linear-gradient(#b8f6ff,#2aa8c8 55%,#0e5a74)}.bar.mh{height:14px}.mh span{line-height:12px}.bar[hidden]{display:none}
 .bar span{position:absolute;inset:0;font-size:11px;line-height:15px;text-align:center;text-shadow:1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}.mp span{line-height:12px}
 #chips{display:flex;flex-wrap:wrap;gap:2px;font-size:11px}#chips .ic,#chips b{background-color:#0a0609c0}#chips b{padding:0 5px;line-height:20px;font-weight:400}
 #tr{position:absolute;right:calc(10px + var(--sr));top:calc(10px + var(--st));display:grid;justify-items:end;gap:6px}
