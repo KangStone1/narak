@@ -290,3 +290,7 @@ body.tut #toast{top:calc(300px + var(--st))}
 .pvb{padding:10px 12px;margin:0 0 8px;border-color:#8a6a2a}.pvb h3{margin:0 0 4px;color:var(--gold,#ffd86a)}.pvb h3 small{display:inline-block;margin-right:8px;color:var(--dim);font-size:12px}.pvb p{margin:3px 0 0;font-size:13px;line-height:1.45}.pvb b{color:#ffe9a8}
 .mlr{display:flex;flex-direction:column;gap:6px;margin:10px 0}.mlr div{display:flex;justify-content:space-between}
 .mlb .go{width:100%}
+
+.exp.xs{grid-template-columns:repeat(10,1fr)}.exp.xs:before{left:5%;right:5%;top:15px}.exp.xs div{grid-template-rows:30px auto;font-size:11px;font-variant-numeric:tabular-nums}.exp.xs i{width:10px;height:10px;background:#241820;border:2px solid #5a4654;transform:rotate(45deg)}.exp.xs .king i{width:15px;height:15px;border-color:#c86a3a}.exp.xs .lord i{width:19px;height:19px;border-color:#ff3a5a;box-shadow:0 0 10px #ff3a5a}.exp.xs .ok i{background:#ffd86a;border-color:#ffe9a0}.exp.xs .me i{background:#9af0ff;border-color:#e8fbff;box-shadow:0 0 9px #4ac8ff}
+.exst .abfl b{padding-top:5px}.exb .abb>.abfl b{padding-top:5px}
+@media(orientation:landscape) and (max-height:520px){.exe img{bottom:27%}}
