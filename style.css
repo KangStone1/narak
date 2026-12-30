@@ -6,7 +6,7 @@ html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#amap,#apath{position:fixed;left:50%;top:50%;pointer-events:none;opacity:.42;transform-origin:0 0;image-rendering:auto}
+#amap,#apath{position:fixed;left:50%;top:50%;pointer-events:none;opacity:.7;transform-origin:0 0;image-rendering:auto}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;gap:10px;background:var(--bg);z-index:50}
 #load b{font:800 52px/1.05 Title,serif}#load span{color:var(--dim)}
 .ic{display:inline-block;flex:none;image-rendering:pixelated;background-repeat:no-repeat;vertical-align:middle}
@@ -245,7 +245,7 @@ body.tut #toast{top:calc(300px + var(--st))}
 #goal{position:relative;display:grid;grid-template-columns:auto auto;column-gap:6px;align-items:baseline;padding:0;background:none;border:0}#goal[hidden]{display:none}#goal:after{content:'';position:absolute;inset:-7px -8px -10px}#goal small{font-size:12px;color:#e0b888}#goal b{font-size:14px;font-weight:700;color:#fff4e0;white-space:nowrap}#goal i{grid-column:1/3;width:100%;min-width:104px;height:3px;margin-top:3px;background:#0a0609a0;box-shadow:0 0 0 1px #0a0609a0;border-radius:2px;overflow:hidden}#goal u{display:block;height:100%;background:#ffcf6a;transform-origin:0 0;transform:scaleX(0)}
 #boss,#siege{position:static;transform:none;width:100%}#boss span{font-size:12px}#boss div{height:7px;border:0;box-shadow:0 0 0 1px #0a0609,0 0 0 2px #a8432f;border-radius:4px;overflow:hidden;background:#0a0609c0}#siege{width:auto;padding:2px 8px;font-size:12px;border:0;background:#0a060990;border-radius:10px}
 #fxl{display:flex;flex-wrap:wrap;justify-content:center;gap:1px 8px;font-size:11px;line-height:15px;min-height:15px}#fxl b{font-weight:400;display:flex;align-items:center;gap:2px;white-space:nowrap}
-#tr{right:calc(8px + var(--sr));top:calc(8px + var(--st));gap:7px}#mini{width:62px;height:62px;border:0;border-radius:50%;background:#08050a90;box-shadow:0 0 0 1px #0a0609,0 0 0 2px var(--line)}
+#tr{right:calc(8px + var(--sr));top:calc(8px + var(--st));gap:7px}#mini{width:74px;height:74px;border:0;border-radius:50%;background:#08050a90;box-shadow:0 0 0 1px #0a0609,0 0 0 2px var(--line)}
 #menu{position:relative;gap:4px;justify-items:end}#menu>button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:#140d14a8;box-shadow:0 0 0 1px #5a445290}#menu>button:active,#more[aria-expanded=true]{background:#4a3340}#menu em{right:-2px;top:-3px;min-width:15px;height:15px;line-height:15px;font-size:10px;border-radius:8px;text-align:center}
 #mbox{position:absolute;right:46px;top:88px;display:grid;gap:4px;width:96px;padding:5px;background:#140d14f0;box-shadow:0 0 0 1px var(--line);border-radius:8px}#mbox[hidden]{display:none}#mbox button{position:relative;width:100%;height:42px;margin:0;font-size:13px;border:0;border-radius:5px;background:#2a1c28;box-shadow:none;opacity:1}#mbox button[hidden]{display:none}#mbox #mapb{position:relative;right:auto;top:auto;font-size:12px}
 #acts{transform:scale(.92);transform-origin:100% 100%}.act{background:radial-gradient(#3a2838d0,#120b13d0);border:1px solid #0a0609!important;box-shadow:0 0 0 1px var(--brz),0 0 10px #0006}
@@ -294,3 +294,4 @@ body.tut #toast{top:calc(300px + var(--st))}
 .exp.xs{grid-template-columns:repeat(10,1fr)}.exp.xs:before{left:5%;right:5%;top:15px}.exp.xs div{grid-template-rows:30px auto;font-size:11px;font-variant-numeric:tabular-nums}.exp.xs i{width:10px;height:10px;background:#241820;border:2px solid #5a4654;transform:rotate(45deg)}.exp.xs .king i{width:15px;height:15px;border-color:#c86a3a}.exp.xs .lord i{width:19px;height:19px;border-color:#ff3a5a;box-shadow:0 0 10px #ff3a5a}.exp.xs .ok i{background:#ffd86a;border-color:#ffe9a0}.exp.xs .me i{background:#9af0ff;border-color:#e8fbff;box-shadow:0 0 9px #4ac8ff}
 .exst .abfl b{padding-top:5px}.exb .abb>.abfl b{padding-top:5px}
 @media(orientation:landscape) and (max-height:520px){.exe img{bottom:27%}}
+#cog b,#cog span{white-space:nowrap}#cog span{font-size:12px}
