@@ -229,3 +229,8 @@ button:focus-visible{outline:2px solid #ffe27a;outline-offset:2px}
 body.tut #toast{top:calc(300px + var(--st))}
 @media(orientation:landscape) and (max-height:520px){#tut{top:calc(92px + var(--st));width:min(300px,40vw)}#tut.drag:after{left:24%}body.tut #toast{top:calc(12px + var(--st))}}
 @media(prefers-reduced-motion:reduce){#tutr,#tuta i{animation:none}}
+/* 함께 뛰어들기 */
+@media(max-height:700px) and (orientation:portrait){.abd .abb{max-height:44vh}}
+.cpl{display:grid;gap:6px;margin:6px 0}.cpl .btn{min-height:46px;font-size:15px}
+#cog{position:fixed;left:50%;bottom:calc(27% + var(--sb));transform:translateX(-50%);width:min(280px,70vw);display:flex;gap:10px;align-items:center;padding:8px 12px;background:#0a0609e6;border:1px solid #ffd86a;opacity:0;pointer-events:none;z-index:29}#cog p{margin:0;display:grid;gap:1px;text-align:left;font-size:12px}#cog u{text-decoration:none;font-size:11px}#cog b{font-size:14px}#cog span{color:var(--dim)}#cog.on{animation:cog 4s}@keyframes cog{0%{opacity:0}6%,85%{opacity:1}100%{opacity:0}}
+@media(orientation:landscape) and (max-height:520px){#cog{bottom:12px;left:36%}}
