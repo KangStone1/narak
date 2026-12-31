@@ -333,3 +333,10 @@ svg.gl{position:relative;flex:none;display:block}.em .gl{filter:drop-shadow(0 0 
 
 .dst{display:inline-block;flex:none;width:18px;height:12px;background:conic-gradient(#fff 0 0) 8px 0/2px 2px,conic-gradient(var(--d,#cfc6d2) 0 0) 6px 3px/6px 3px,conic-gradient(var(--d,#cfc6d2) 0 0) 3px 6px/12px 3px,conic-gradient(var(--d,#cfc6d2) 0 0) 0 9px/18px 3px,conic-gradient(var(--d,#cfc6d2) 0 0) 6px 3px/6px 3px;background-repeat:no-repeat}.dst.g1{--d:#6fb4ff}.dst.g2{--d:#d08aff}.dst.g3{--d:#ffb63c}
 .dstr{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;padding:4px 0;flex-wrap:wrap}.dstr span{color:#ffd86a}
+#modal.agm .agc[data-a=exagj]{min-height:56px;padding:5px 10px}#modal.agm .agc[data-a=exagj] i{font-style:normal;opacity:.6}
+/* 마우스와 자판으로 할 때만 단추에 키를 적는다 */
+.act kbd{display:none}
+@media(hover:hover) and (pointer:fine){.act kbd{display:block;position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);padding:0 5px;font:400 11px/14px Galmuri,sans-serif;color:#fff2d0;background:#140d14;border:1px solid #6a4a3a;pointer-events:none}}
+@media(hover:hover) and (pointer:fine){.act[data-k=_pot] kbd{left:16%}}
+.act.ix>kbd{font-size:0}.act.ix>kbd::after{content:'G';font-size:11px}
+.act.ix>kbd{bottom:-11px}
