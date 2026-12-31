@@ -47,3 +47,11 @@ export class Pose {
 export const euler = (axis, a) => new Quaternion().setFromAxisAngle(axis, a);
 const M = new Matrix4();
 export const basisQ = (x, y, z, out = new Quaternion()) => out.setFromRotationMatrix(M.makeBasis(x, y, z));
+
+// 자세대로 몸 표면을 옮긴다(낭인과 망자가 함께 쓴다)
+const SM = new Float32Array(NB * 12);
+export function skin(P, src, nrm, bp, bn) {
+  const { si, sw } = MESH, np = src.length / 3;
+  for (let b = 0; b < NB; b++) { const e = M.makeRotationFromQuaternion(P.D[b]).elements, t = BONES[b].t, p = P.p[b], o = b * 12; SM[o] = e[0]; SM[o + 1] = e[4]; SM[o + 2] = e[8]; SM[o + 4] = e[1]; SM[o + 5] = e[5]; SM[o + 6] = e[9]; SM[o + 8] = e[2]; SM[o + 9] = e[6]; SM[o + 10] = e[10]; for (let r = 0; r < 3; r++) SM[o + r * 4 + 3] = (r === 0 ? p.x : r === 1 ? p.y : p.z) - (SM[o + r * 4] * t.x + SM[o + r * 4 + 1] * t.y + SM[o + r * 4 + 2] * t.z); }
+  for (let i = 0; i < np; i++) { const o = i * 3; for (let r = 0; r < 3; r++) { let a = 0, b = 0; for (let k = 0; k < 4; k++) { const w = sw[i * 4 + k]; if (!w) continue; const q = si[i * 4 + k] * 12 + r * 4; a += w * (SM[q] * src[o] + SM[q + 1] * src[o + 1] + SM[q + 2] * src[o + 2] + SM[q + 3]); b += w * (SM[q] * nrm[o] + SM[q + 1] * nrm[o + 1] + SM[q + 2] * nrm[o + 2]); } bp[o + r] = a; bn[o + r] = b; } }
+}

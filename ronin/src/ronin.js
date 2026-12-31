@@ -1,8 +1,8 @@
 // 낭인: 몸·삿갓·하카마·흰 자락·소매·칼, 그리고 매 순간의 물리
 import * as THREE from 'three';
-import { Pose, BONES, B, MESH, NB, basisQ, euler } from './rig.js';
+import { Pose, BONES, B, MESH, basisQ, euler, skin } from './rig.js';
 import { Cloth } from './cloth.js';
-import { MOVES } from './moves.js';
+import { MOVES, noto } from './moves.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 export const BLADE = .78, HILT = .27; const curve = z => -.07 * (z / BLADE) * Math.abs(z / BLADE);
 function tube(z0, z1, n, seg, rx, ry) { const p = [], uv = [], ix = [], N = []; for (let i = 0; i <= n; i++) { const t = i / n, z = mix(z0, z1, t); for (let j = 0; j <= seg; j++) { const a = j / seg * 2 * Math.PI; p.push(Math.cos(a) * rx(t), Math.sin(a) * ry(t) + curve(z), z); N.push(Math.cos(a), Math.sin(a), 0); uv.push(j / seg, t); } } for (let i = 0; i < n; i++) for (let j = 0; j < seg; j++) { const a = i * (seg + 1) + j; ix.push(a, a + 1, a + seg + 1, a + 1, a + seg + 2, a + seg + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); return g; }
@@ -43,7 +43,7 @@ export class Ronin {
     this.play('idle');
   }
   // blend>0 이면 지금 자세·위치·옷의 움직임을 그대로 이어받는다
-  play(name, { blend = 0 } = {}) { const hz = -.05; this.mv = name[0] === '@' ? { raw: name.slice(1), dur: 1e9, loop: true } : MOVES[name]; this.name = name; this.t = 0; this.done = false; this.prev = null; this.blendT = blend;
+  play(name, { blend = 0 } = {}) { const hz = -.05, out = blend > 0 && this.state && this.state.draw >= .9; this.mv = name[0] === '@' ? { raw: name.slice(1), dur: 1e9, loop: true } : MOVES[name]; this.name = name; this.t = 0; this.done = false; this.prev = null; this.blendT = blend; this.armed = out && !this.mv.loop; this.carry = out && this.mv.loop ? 0 : null; this.swing = (this.swing || 0) + 1;
     if (blend && this.last) { this.prev = new Pose().copy(this.last); const h = this.pose.p[B.pelvis], o = V(0, 0, hz).applyQuaternion(euler(Y, this.yaw)); this.base = V(h.x - o.x, 0, h.z - o.z); this.prev.hip.x = 0; this.prev.hip.z = hz; } else { this.base = V(0, 0, 0); this.root.set(0, 0, 0); }
     this.evalPose(0); if (!blend) this.reset(); }
   reset() { this.trail.length = 0; this.dust.length = 0; this.sayaV.set(0, 0, 0); this.sayaO.set(0, 0, 0); this.lastHip = this.lastTip = null; this.tipV = 0; for (const c of Object.values(this.cloth)) c.reset(this.pose); const T = this.time, t = this.t; for (let i = 0; i < 90; i++) { this.capsules(); for (const c of Object.values(this.cloth)) c.step(1 / 120, this.pose, this.caps, V(0, 0, 0), T); } this.t = t; }
@@ -51,6 +51,8 @@ export class Ronin {
   evalPose(t) {
     const P = this.pose, m = this.mv, st = this.state = { draw: 0, slide: 0, two: 0, lhand: 0, rgrip: 0, tilt: .45, move: V(0, 0, 0), wind: 0, trail: 0, hat: .12, hatSide: 0, dust: 0, yaw: 0, ...(m.state || {}) };
     if (m.raw) { P.sample(m.raw, t, true); st.draw = 1; } else m.pose(P, t, st, this.tmp);
+    if (this.armed && !(m.hot <= t)) { st.draw = 1; st.slide = 0; st.rgrip = 0; } else if (this.armed) this.armed = false;
+    if (this.carry !== null) noto(st, this.carry, .15);
     if (this.prev && t < this.blendT) { const k = sm(0, this.blendT, t); this.tmp[0].copy(P); P.copy(this.prev).blend(this.tmp[0], k); }
     this.last = this.last || new Pose(); this.last.copy(P);
     P.fk(); const q = euler(Y, this.yaw + st.yaw); this.root.copy(this.base).add(st.move.clone().applyQuaternion(euler(Y, this.yaw))); P.place(q, this.root);
@@ -71,7 +73,7 @@ export class Ronin {
   wristFor(s, grip, q) { return grip.clone().sub(BONES[B['middle_01_' + s]].t.clone().add(V(0, -.03, 0)).sub(BONES[B['hand_' + s]].t).applyQuaternion(q)); }
   capsules() { const p = this.pose.p, c = this.caps; for (const s of ['l', 'r']) { c['thigh' + s] = [p[B['thigh_' + s]], p[B['calf_' + s]], .085, .065]; c['calf' + s] = [p[B['calf_' + s]], p[B['foot_' + s]], .065, .05]; } c.pel = [p[B.thigh_l], p[B.thigh_r], .1, .1]; c.spine = [p[B.spine_01], p[B.spine_03], .12, .12]; }
   step(dt) {
-    const m = this.mv; this.t += dt; this.time += dt; if (this.t >= m.dur) { if (m.loop || this.repeat) { this.t -= m.dur; this.base.add((m.travel || V(0, 0, 0)).clone().applyQuaternion(euler(Y, this.yaw))); } else { this.t = m.dur; this.done = true; } }
+    const m = this.mv; if (this.carry !== null && (this.carry += dt) > 1.5) this.carry = null; this.t += dt; this.time += dt; if (this.t >= m.dur) { if (m.loop || this.repeat) { this.t -= m.dur; this.base.add((m.travel || V(0, 0, 0)).clone().applyQuaternion(euler(Y, this.yaw))); } else { this.t = m.dur; this.done = true; } }
     if (m.speed) this.base.add(V(0, 0, m.speed * dt).applyQuaternion(euler(Y, this.yaw)));
     this.evalPose(this.t); this.capsules(); const st = this.state;
     const hip = this.pose.p[B.pelvis]; if (this.lastHip) { const v = hip.clone().sub(this.lastHip).divideScalar(dt), a = v.clone().sub(this.lastV || v).divideScalar(dt); this.lastV = v; a.clampLength(0, 60).applyQuaternion(this.pose.D[B.pelvis].clone().invert()); this.sayaV.addScaledVector(a, -.02 * 1).addScaledVector(this.sayaO, -160 * dt).multiplyScalar(1 - 7 * dt); this.sayaO.addScaledVector(this.sayaV, dt).clampLength(0, .3); } this.lastHip = hip.clone();
@@ -79,15 +81,13 @@ export class Ronin {
     for (const c of Object.values(this.cloth)) c.step(dt, this.pose, this.caps, wind, this.time);
     // 검기
     for (const s of this.trail) s.age += dt; while (this.trail.length && this.trail[this.trail.length - 1].age > .17) this.trail.pop();
-    const tip = this.sword.o.clone().addScaledVector(this.sword.d, BLADE), ts = this.lastTip ? tip.distanceTo(this.lastTip) / dt : 0; this.lastTip = tip; this.tipV = mix(this.tipV || 0, ts, .3); if (this.tipV > 12 && st.draw >= 1) { const s = this.sword, pt = z => s.o.clone().addScaledVector(s.d, z).addScaledVector(s.e, curve(z) + .02); this.trail.unshift({ a: pt(BLADE * .3), b: pt(BLADE * 1.04), age: 0, on: 1 }); } else if (this.trail.length && this.trail[0].on) this.trail[0].on = 0; 
+    const tip = this.sword.o.clone().addScaledVector(this.sword.d, BLADE), ts = this.lastTip ? tip.distanceTo(this.lastTip) / dt : 0; this.lastTip = tip; this.tipV = mix(this.tipV || 0, ts, .3); this.live = this.tipV > 12 && st.draw >= 1; if (this.live) { const s = this.sword, pt = z => s.o.clone().addScaledVector(s.d, z).addScaledVector(s.e, curve(z) + .02); this.trail.unshift({ a: pt(BLADE * .3), b: pt(BLADE * 1.04), age: 0, on: 1 }); this.wasLive = true; } else if (this.wasLive && this.tipV < 9) { this.wasLive = false; this.swing++; } 
     // 발밑 먼지
     if (st.dust > 0 && Math.random() < st.dust * dt * 60) { const f = this.pose.p[Math.random() < .5 ? B.foot_l : B.foot_r]; if (f.y < .2) this.dust.push({ p: V(f.x, .05, f.z), v: V((Math.random() - .5) * .8, .4 + Math.random() * .5, (Math.random() - .5) * .8).add(wind.clone().multiplyScalar(.25)), age: 0, s: .05 + Math.random() * .07 }); if (this.dust.length > 40) this.dust.shift(); }
     for (const d of this.dust) { d.age += dt; d.p.addScaledVector(d.v, dt); d.v.multiplyScalar(1 - 3 * dt); } this.dust = this.dust.filter(d => d.age < .45);
   }
   flush() {
-    const P = this.pose, { si, sw } = MESH, n = this.srcN, src = this.src, bp = this.bp.array, bn = this.bn.array, np = src.length / 3, M = new Float32Array(NB * 12), m4 = new THREE.Matrix4();
-    for (let b = 0; b < NB; b++) { const e = m4.makeRotationFromQuaternion(P.D[b]).elements, t = BONES[b].t, p = P.p[b], o = b * 12; M[o] = e[0]; M[o + 1] = e[4]; M[o + 2] = e[8]; M[o + 4] = e[1]; M[o + 5] = e[5]; M[o + 6] = e[9]; M[o + 8] = e[2]; M[o + 9] = e[6]; M[o + 10] = e[10]; for (let r = 0; r < 3; r++) M[o + r * 4 + 3] = [p.x, p.y, p.z][r] - (M[o + r * 4] * t.x + M[o + r * 4 + 1] * t.y + M[o + r * 4 + 2] * t.z); }
-    for (let i = 0; i < np; i++) { const o = i * 3; for (let r = 0; r < 3; r++) { let a = 0, b = 0; for (let k = 0; k < 4; k++) { const w = sw[i * 4 + k]; if (!w) continue; const q = si[i * 4 + k] * 12 + r * 4; a += w * (M[q] * src[o] + M[q + 1] * src[o + 1] + M[q + 2] * src[o + 2] + M[q + 3]); b += w * (M[q] * n[o] + M[q + 1] * n[o + 1] + M[q + 2] * n[o + 2]); } bp[o + r] = a; bn[o + r] = b; } }
+    const P = this.pose; skin(P, this.src, this.srcN, this.bp.array, this.bn.array);
     this.bp.needsUpdate = this.bn.needsUpdate = true; for (const c of Object.values(this.cloth)) c.flush();
     const st = this.state, hq = P.D[B.Head].clone().multiply(euler(X, st.hat)).multiply(euler(Z, st.hatSide)), hp = P.bonePoint(B.Head, V(0, 1.755, .02), V()); this.hat.matrix.compose(hp, hq, V(1, 1, 1));
     this.belt.matrix.compose(P.bonePoint(B.pelvis, V(0, 0, 0), V()), P.D[B.pelvis], V(1, 1, 1));

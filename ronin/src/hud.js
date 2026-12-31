@@ -1,0 +1,9 @@
+// 도트 격자에 맞춘 숫자·체력 표시. g 는 화면 캔버스, s 는 한 도트의 크기.
+import { Vector3 } from 'three'; import { B } from './rig.js';
+const F = { 0: [7, 5, 5, 5, 7], 1: [2, 6, 2, 2, 7], 2: [7, 1, 7, 4, 7], 3: [7, 1, 7, 1, 7], 4: [5, 5, 7, 1, 1], 5: [7, 4, 7, 1, 7], 6: [7, 4, 7, 5, 7], 7: [7, 1, 1, 2, 2], 8: [7, 5, 7, 5, 7], 9: [7, 5, 7, 1, 7] };
+function digits(g, str, x, y, s, col, line) { x = Math.round(x - str.length * 2 * s); const put = (dx, dy, c) => { g.fillStyle = c; [...str].forEach((ch, i) => F[ch].forEach((row, r) => { for (let b = 0; b < 3; b++) if (row & (4 >> b)) g.fillRect(x + (i * 4 + b) * s + dx, y + r * s + dy, s, s); })); }; for (const [a, b] of [[-s, 0], [s, 0], [0, -s], [0, s]]) put(a, b, line); put(0, 0, col); }
+export function hud(g, G, R, s, ink) {
+  const W = R.W * s, H = R.H * s, at = v => { const q = R.project(v); return [Math.round(q[0] * W / s) * s, Math.round(q[1] * H / s) * s]; }, dark = '#0a0b12', lite = '#f6f4ec', red = ink ? '#d0281a' : '#ff4a36';
+  for (const f of G.foes) if (f.on && !f.dead && f.bar > 0) { const [x, y] = at(f.pose.p[B.Head].clone().add(new Vector3(0, .42, 0))), w = 18; g.fillStyle = dark; g.fillRect(x - (w / 2 + 1) * s, y - s, (w + 2) * s, 4 * s); g.fillStyle = red; g.fillRect(x - w / 2 * s, y, Math.max(1, Math.round(w * f.hp / f.max)) * s, 2 * s); }
+  for (const n of G.nums) { const k = n.age / .9, p = n.p.clone(); p.y += .55 * (1 - (1 - k) ** 3); const [x, y] = at(p), z = n.big && n.age < .09 ? s * 3 : n.big ? s * 2 : Math.max(2, Math.round(s * 1.5)); if (k > .7 && Math.floor(n.age * 30) % 2) continue; if (n.t) { g.font = `700 ${s * 7}px 'IBM Plex Sans KR',sans-serif`; g.textAlign = 'center'; g.lineWidth = s * 2; g.strokeStyle = dark; g.strokeText(n.t, x, y); g.fillStyle = lite; g.fillText(n.t, x, y); } else digits(g, String(n.n), x + n.x * 40 * s, y, z, n.hurt ? red : lite, dark); }
+}

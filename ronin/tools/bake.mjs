@@ -9,7 +9,7 @@ const load = p => { const b = fs.readFileSync(p); return new GLTFLoader().parseA
 const [g1, g2] = [await load(p1), await load(p2)];
 const FPS = 30;
 const USE1 = ['Idle_Loop','Walk_Loop','Walk_Formal_Loop','Jog_Fwd_Loop','Sprint_Loop','Sword_Idle','Sword_Attack','Roll','Death01','Hit_Chest','Hit_Head','Crouch_Idle_Loop','Jump_Start','Jump_Loop','Jump_Land'];
-const USE2 = ['Hit_Knockback','NinjaJump_Start','NinjaJump_Idle_Loop','NinjaJump_Land','Sword_Block','Sword_Dash_RM','Sword_Regular_A','Sword_Regular_A_Rec','Sword_Regular_B','Sword_Regular_B_Rec','Sword_Regular_C','Sword_Regular_Combo','Slide_Start','Slide_Exit'];
+const USE2 = ['Hit_Knockback','NinjaJump_Start','NinjaJump_Idle_Loop','NinjaJump_Land','Sword_Block','Sword_Dash_RM','Sword_Regular_A','Sword_Regular_A_Rec','Sword_Regular_B','Sword_Regular_B_Rec','Sword_Regular_C','Sword_Regular_Combo','Zombie_Idle_Loop','Zombie_Walk_Fwd_Loop','Zombie_Scratch','LayToIdle'];
 const san = s => THREE.PropertyBinding.sanitizeNodeName(s);
 const skinOf = g => { let s = []; g.scene.traverse(o => o.isSkinnedMesh && s.push(o)); return s; };
 const S1 = skinOf(g1), S2 = skinOf(g2);
