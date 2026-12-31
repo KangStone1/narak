@@ -295,3 +295,6 @@ body.tut #toast{top:calc(300px + var(--st))}
 .exst .abfl b{padding-top:5px}.exb .abb>.abfl b{padding-top:5px}
 @media(orientation:landscape) and (max-height:520px){.exe img{bottom:27%}}
 #cog b,#cog span{white-space:nowrap}#cog span{font-size:12px}
+
+.trb.rn{margin-top:8px;background:linear-gradient(90deg,#1e1230,#120d18);border-color:#4c3870}.trb.rn b{color:#d8b8ff}.trb.rn.has{border-color:#8a62d0}.trb.rn.can{border-color:#d8b8ff}.trb.rn u{color:#d8b8ff}.trb.rn em{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:2px 0}.trb.rn em s{height:6px;background:#2c2140}.trb.rn em s.k{height:8px;margin-top:-1px}.trb.rn em s.on{background:#b88aff}.trb.rn em s.k.on{background:#ffe27a}
+.rnb{display:flex;justify-content:center;gap:16px;font-size:14px;color:var(--dim)}.rnb b{color:#f4e8ff;font-weight:700}.rnb .ky{color:#ffe27a}.rnc{display:inline-flex;align-items:center;gap:5px}.rnc i{width:11px;height:11px;background:#b88aff;border:2px solid #f0e0ff;transform:rotate(45deg)}.rnw{display:grid;justify-items:center;gap:8px;padding:6px 0;font-size:15px}.rnc.big{font-size:30px;color:#ffe27a;gap:12px}.rnc.big i{width:20px;height:20px}
