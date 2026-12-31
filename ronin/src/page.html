@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>낭인 도트 모션</title>
+<meta name="claude:search" content="삿갓 쓴 흑백 낭인 캐릭터를 3D 뼈대로 움직여 도트로 보여 주는 조작 화면. 키보드나 조이스틱으로 걷고 달리며 발도, 연속 베기, 돌진 베기를 해 본다. 밤 풀밭 위 쿼터뷰, 휘날리는 옷자락. Pixel art samurai ronin 3D motion viewer, action RPG prototype.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap');
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;color-scheme:dark;background:#13242b;color:#f6f4ec;font:16px/1.4 'IBM Plex Sans KR',system-ui,sans-serif;overflow:hidden;--ink:#f6f4ec;--pan:#0a0b12;--dim:#aab4bd;-webkit-user-select:none;user-select:none}
+body[data-t=ink]{background:#e9e4d6;--ink:#0c0b0d}
+#stage{position:absolute;inset:0 0 calc(52px + env(safe-area-inset-bottom));touch-action:none;overflow:hidden}
+#pix,#bones{position:absolute;left:0;top:0}#pix{image-rendering:pixelated}#bones{pointer-events:none}
+h1{position:absolute;left:20px;top:calc(14px + env(safe-area-inset-top));margin:0;font:700 34px/1.05 'Gowun Batang',serif;color:var(--ink);pointer-events:none}
+button{font:inherit;color:#f6f4ec;background:var(--pan);border:0;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #7ce8d8;outline-offset:2px}
+#opt{position:absolute;right:16px;top:calc(12px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:calc(100% - 130px)}
+#opt [aria-pressed=true]{background:#7ce8d8;color:#0a0b12}
+label{display:flex;align-items:center;gap:8px;background:var(--pan);padding:0 12px;min-height:44px}input{width:84px;accent-color:#f6f4ec}
+#moves{position:absolute;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--pan);padding:0 8px env(safe-area-inset-bottom);scrollbar-width:none}
+#moves button{flex:1 0 auto;min-height:52px;color:var(--dim);background:none}#moves [aria-pressed=true]{color:#0a0b12;background:#f6f4ec}
+#joy{position:absolute;left:24px;bottom:32px;width:116px;height:116px;border-radius:50%;background:#0a0b1288;border:2px solid #f6f4ec66;touch-action:none;display:none}
+#joy i{position:absolute;inset:33px;border-radius:50%;background:#f6f4ec}
+#atk{position:absolute;right:20px;bottom:32px;display:none;grid-template-columns:72px 72px;gap:10px}
+#atk button{height:72px;border-radius:50%;padding:0;border:2px solid #f6f4ec66}
+#key{position:absolute;left:20px;bottom:16px;margin:0;font-size:14px;color:var(--ink);pointer-events:none}
+@media(pointer:coarse){#joy{display:block}#atk{display:grid}#key{display:none}}
+</style></head><body data-t="night">
+<div id="stage"><canvas id="pix"></canvas><canvas id="bones"></canvas><h1>낭인</h1>
+<p id="key">이동 WASD · 걷기 Shift · 발도 J · 연속 K · 내려베기 L · 돌진 U · 막기 I · 끌어서 회전</p>
+<div id="joy" aria-label="이동"><i></i></div>
+<div id="atk"><button data-act="dash">돌진</button><button data-act="cleave">내려</button><button data-act="combo">연속</button><button data-act="iai">발도</button></div>
+</div>
+<div id="opt"><button id="td">시연</button><button id="tb" aria-pressed="false">뼈대</button><button id="tt">배경: 밤</button><label>도트 <input id="ts" type="range" min="2" max="7" step="1" value="4" aria-label="도트 크기"></label></div>
+<div id="moves"></div>
+<script>/*APP*/</script></body></html>

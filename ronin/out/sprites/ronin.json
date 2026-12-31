@@ -1,0 +1,60 @@
+{
+ "cell": 128,
+ "anchor": [
+  64,
+  101
+ ],
+ "rows": "45도씩 8방향",
+ "moves": {
+  "idle": {
+   "frames": 30,
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "frames": 12,
+   "fps": 8.28,
+   "loop": true
+  },
+  "run": {
+   "frames": 10,
+   "fps": 14.25,
+   "loop": true
+  },
+  "iai": {
+   "frames": 44,
+   "fps": 11.89,
+   "loop": false
+  },
+  "combo": {
+   "frames": 48,
+   "fps": 11.71,
+   "loop": false
+  },
+  "cleave": {
+   "frames": 40,
+   "fps": 11.76,
+   "loop": false
+  },
+  "dash": {
+   "frames": 36,
+   "fps": 11.61,
+   "loop": false
+  },
+  "block": {
+   "frames": 30,
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "frames": 12,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "frames": 36,
+   "fps": 10.59,
+   "loop": false
+  }
+ }
+}
