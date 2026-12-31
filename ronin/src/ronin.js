@@ -52,7 +52,7 @@ export class Ronin {
     const P = this.pose, m = this.mv, st = this.state = { draw: 0, slide: 0, two: 0, lhand: 0, rgrip: 0, tilt: .45, move: V(0, 0, 0), wind: 0, trail: 0, hat: .12, hatSide: 0, dust: 0, yaw: 0, ...(m.state || {}) };
     if (m.raw) { P.sample(m.raw, t, true); st.draw = 1; } else m.pose(P, t, st, this.tmp);
     if (this.armed && !(m.hot <= t)) { st.draw = 1; st.slide = 0; st.rgrip = 0; } else if (this.armed) this.armed = false;
-    if (this.carry !== null) noto(st, this.carry, .15);
+    if (this.carry !== null) noto(st, this.carry, .45);
     if (this.prev && t < this.blendT) { const k = sm(0, this.blendT, t); this.tmp[0].copy(P); P.copy(this.prev).blend(this.tmp[0], k); }
     this.last = this.last || new Pose(); this.last.copy(P);
     P.fk(); const q = euler(Y, this.yaw + st.yaw); this.root.copy(this.base).add(st.move.clone().applyQuaternion(euler(Y, this.yaw))); P.place(q, this.root);
@@ -73,7 +73,7 @@ export class Ronin {
   wristFor(s, grip, q) { return grip.clone().sub(BONES[B['middle_01_' + s]].t.clone().add(V(0, -.03, 0)).sub(BONES[B['hand_' + s]].t).applyQuaternion(q)); }
   capsules() { const p = this.pose.p, c = this.caps; for (const s of ['l', 'r']) { c['thigh' + s] = [p[B['thigh_' + s]], p[B['calf_' + s]], .085, .065]; c['calf' + s] = [p[B['calf_' + s]], p[B['foot_' + s]], .065, .05]; } c.pel = [p[B.thigh_l], p[B.thigh_r], .1, .1]; c.spine = [p[B.spine_01], p[B.spine_03], .12, .12]; }
   step(dt) {
-    const m = this.mv; if (this.carry !== null && (this.carry += dt) > 1.5) this.carry = null; this.t += dt; this.time += dt; if (this.t >= m.dur) { if (m.loop || this.repeat) { this.t -= m.dur; this.base.add((m.travel || V(0, 0, 0)).clone().applyQuaternion(euler(Y, this.yaw))); } else { this.t = m.dur; this.done = true; } }
+    const m = this.mv; if (this.carry !== null && (this.carry += dt) > 1.8) this.carry = null; this.t += dt; this.time += dt; if (this.t >= m.dur) { if (m.loop || this.repeat) { this.t -= m.dur; this.base.add((m.travel || V(0, 0, 0)).clone().applyQuaternion(euler(Y, this.yaw))); } else { this.t = m.dur; this.done = true; } }
     if (m.speed) this.base.add(V(0, 0, m.speed * dt).applyQuaternion(euler(Y, this.yaw)));
     this.evalPose(this.t); this.capsules(); const st = this.state;
     const hip = this.pose.p[B.pelvis]; if (this.lastHip) { const v = hip.clone().sub(this.lastHip).divideScalar(dt), a = v.clone().sub(this.lastV || v).divideScalar(dt); this.lastV = v; a.clampLength(0, 60).applyQuaternion(this.pose.D[B.pelvis].clone().invert()); this.sayaV.addScaledVector(a, -.02 * 1).addScaledVector(this.sayaO, -160 * dt).multiplyScalar(1 - 7 * dt); this.sayaO.addScaledVector(this.sayaV, dt).clampLength(0, .3); } this.lastHip = hip.clone();

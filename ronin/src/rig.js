@@ -16,7 +16,7 @@ export const CLIPS = {};
   } }
 const Q1 = new Quaternion(), Q2 = new Quaternion(), V1 = new Vector3(), V2 = new Vector3();
 export class Pose {
-  constructor() { this.D = BONES.map(() => new Quaternion()); this.p = BONES.map(b => b.t.clone()); this.hip = new Vector3(); }
+  constructor() { this.D = BONES.map(() => new Quaternion()); this.p = BONES.map(b => b.t.clone()); this.hip = new Vector3(); this.S = 1; }
   sample(name, t, loop) {
     const c = CLIPS[name]; if (!c) throw new Error('clip ' + name);
     if (loop) t = ((t % c.dur) + c.dur) % c.dur; else t = Math.min(Math.max(t, 0), c.dur);
@@ -28,8 +28,8 @@ export class Pose {
   blend(o, k, from) { if (k <= 0) return this; const list = from === undefined ? null : KIDS[from]; if (list) for (const i of list) this.D[i].slerp(o.D[i], k); else { for (let i = 0; i < NB; i++) this.D[i].slerp(o.D[i], k); this.hip.lerp(o.hip, k); } return this; }
   rotate(bone, q) { for (const i of KIDS[bone]) this.D[i].premultiply(q); return this; }
   fk() { this.p[0].set(0, 0, 0);
-    for (let i = 1; i < NB; i++) { const b = BONES[i]; if (i === B.pelvis) this.p[i].copy(this.hip); else this.p[i].copy(b.t).sub(BONES[b.parent].t).applyQuaternion(this.D[b.parent]).add(this.p[b.parent]); } return this; }
-  place(q, pos) { this.hip.applyQuaternion(q).add(pos); for (let i = 0; i < NB; i++) { this.D[i].premultiply(q); this.p[i].applyQuaternion(q).add(pos); } return this; }
+    for (let i = 1; i < NB; i++) { const b = BONES[i]; if (i === B.pelvis) this.p[i].copy(this.hip); else this.p[i].copy(b.t).sub(BONES[b.parent].t).multiplyScalar(this.S).applyQuaternion(this.D[b.parent]).add(this.p[b.parent]); } return this; }
+  place(q, pos) { this.hip.multiplyScalar(this.S).applyQuaternion(q).add(pos); for (let i = 0; i < NB; i++) { this.D[i].premultiply(q); } return this.fk(); }
   // 두 마디 역운동학. hint: 팔꿈치가 향할 방향(월드)
   ik(side, target, w, handQ, hint) {
     if (w <= 0) return; const u = B['upperarm_' + side], l = B['lowerarm_' + side], h = B['hand_' + side];
@@ -42,7 +42,7 @@ export class Pose {
     this.rotate(l, Q1.setFromUnitVectors(V1.copy(W).sub(E).normalize(), V2.copy(T2).sub(E).normalize())); this.fk();
     if (handQ) { const dq = this.D[h].clone().slerp(handQ, w).multiply(this.D[h].clone().invert()); this.rotate(h, dq); this.fk(); }
   }
-  bonePoint(b, rest, out) { return out.copy(rest).sub(BONES[b].t).applyQuaternion(this.D[b]).add(this.p[b]); }
+  bonePoint(b, rest, out) { return out.copy(rest).sub(BONES[b].t).multiplyScalar(this.S).applyQuaternion(this.D[b]).add(this.p[b]); }
 }
 export const euler = (axis, a) => new Quaternion().setFromAxisAngle(axis, a);
 const M = new Matrix4();
@@ -52,6 +52,6 @@ export const basisQ = (x, y, z, out = new Quaternion()) => out.setFromRotationMa
 const SM = new Float32Array(NB * 12);
 export function skin(P, src, nrm, bp, bn) {
   const { si, sw } = MESH, np = src.length / 3;
-  for (let b = 0; b < NB; b++) { const e = M.makeRotationFromQuaternion(P.D[b]).elements, t = BONES[b].t, p = P.p[b], o = b * 12; SM[o] = e[0]; SM[o + 1] = e[4]; SM[o + 2] = e[8]; SM[o + 4] = e[1]; SM[o + 5] = e[5]; SM[o + 6] = e[9]; SM[o + 8] = e[2]; SM[o + 9] = e[6]; SM[o + 10] = e[10]; for (let r = 0; r < 3; r++) SM[o + r * 4 + 3] = (r === 0 ? p.x : r === 1 ? p.y : p.z) - (SM[o + r * 4] * t.x + SM[o + r * 4 + 1] * t.y + SM[o + r * 4 + 2] * t.z); }
+  for (let b = 0; b < NB; b++) { const e = M.makeRotationFromQuaternion(P.D[b]).elements, t = BONES[b].t, p = P.p[b], o = b * 12; SM[o] = e[0]; SM[o + 1] = e[4]; SM[o + 2] = e[8]; SM[o + 4] = e[1]; SM[o + 5] = e[5]; SM[o + 6] = e[9]; SM[o + 8] = e[2]; SM[o + 9] = e[6]; SM[o + 10] = e[10]; if (P.S !== 1) for (const c of [0, 1, 2, 4, 5, 6, 8, 9, 10]) SM[o + c] *= P.S; for (let r = 0; r < 3; r++) SM[o + r * 4 + 3] = (r === 0 ? p.x : r === 1 ? p.y : p.z) - (SM[o + r * 4] * t.x + SM[o + r * 4 + 1] * t.y + SM[o + r * 4 + 2] * t.z); }
   for (let i = 0; i < np; i++) { const o = i * 3; for (let r = 0; r < 3; r++) { let a = 0, b = 0; for (let k = 0; k < 4; k++) { const w = sw[i * 4 + k]; if (!w) continue; const q = si[i * 4 + k] * 12 + r * 4; a += w * (SM[q] * src[o] + SM[q + 1] * src[o + 1] + SM[q + 2] * src[o + 2] + SM[q + 3]); b += w * (SM[q] * nrm[o] + SM[q + 1] * nrm[o + 1] + SM[q + 2] * nrm[o + 2]); } bp[o + r] = a; bn[o + r] = b; } }
 }

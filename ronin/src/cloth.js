@@ -2,11 +2,11 @@
 import { BufferGeometry, BufferAttribute, Vector3 } from 'three';
 const v = new Vector3(), w = new Vector3();
 export class Cloth {
-  constructor({ rows, cols, closed, point, bind, stiff, colliders, drag = .02, grav = 9.8, pad = 0, bend = .25, groundPad = .015 }) {
-    Object.assign(this, { rows, cols, closed, colliders, drag, grav, pad, groundPad }); const n = this.n = rows * cols;
+  constructor({ rows, cols, closed, point, bind, stiff, colliders, drag = .02, grav = 9.8, pad = 0, bend = .25, groundPad = .015, scale = 1 }) {
+    Object.assign(this, { rows, cols, closed, colliders, drag, grav, pad: pad * scale, groundPad }); const n = this.n = rows * cols;
     this.x = new Float32Array(n * 3); this.o = new Float32Array(n * 3); this.tg = new Float32Array(n * 3); this.k = new Float32Array(n); this.bind = []; this.rest = [];
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c, u = closed ? c / cols : c / (cols - 1), t = r / (rows - 1), p = point(u, t); this.rest.push(p); this.bind.push(bind(u, t, p)); this.k[i] = stiff(t, u); p.toArray(this.x, i * 3); }
-    this.o.set(this.x); const C = []; const add = (a, b, s) => C.push([a, b, this.rest[a].distanceTo(this.rest[b]), s]);
+    this.o.set(this.x); const C = []; const add = (a, b, s) => C.push([a, b, this.rest[a].distanceTo(this.rest[b]) * scale, s]);
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = r * cols + c, right = closed ? r * cols + (c + 1) % cols : (c + 1 < cols ? i + 1 : -1);
       if (right >= 0) add(i, right, .8); if (r + 1 < rows) { add(i, i + cols, 1); if (right >= 0) { add(i, right + cols, .3); add(right, i + cols, .3); } } if (r + 2 < rows) add(i, i + 2 * cols, bend); }
     this.C = C; this.ca = Int32Array.from(C.flatMap(c => [c[0] * 3, c[1] * 3])); this.cl = Float32Array.from(C.flatMap(c => { const a = this.k[c[0]] >= 1 ? 0 : 1, b = this.k[c[1]] >= 1 ? 0 : 1; return [c[2], a + b ? c[3] * a / (a + b) : 0, a + b ? c[3] * b / (a + b) : 0]; }));

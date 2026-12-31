@@ -9,6 +9,14 @@ const S = {
   heavy: t => { tn(t, .28, 150, 34, 1.1); nz(t, .1, 1900, 380, .7, 1); nz(t + .02, .4, 6000, 1500, 2, .4); },
   parry: t => { for (const [f, v] of [[2130, .3], [3170, .22], [4710, .14], [6230, .08]]) tn(t, .7, f, f * .985, v, 'triangle'); nz(t, .05, 7000, 4000, 1, .7); },
   hurt: t => { tn(t, .22, 110, 45, 1); nz(t, .14, 700, 250, .8, .8); }, warn: t => tn(t, .16, 1500, 1900, .07, 'triangle'),
+  heavySwing: t => { nz(t, .34, 320, 1400, 1, .7); tn(t, .3, 90, 60, .25); },
+  slam: t => { tn(t, .55, 120, 26, 1.4); nz(t, .3, 900, 120, .6, 1.2); nz(t + .05, .5, 3000, 500, .8, .35); },
+  rumble: t => { tn(t, .9, 60, 28, .9); nz(t, 1, 260, 90, .7, .8); }, leap: t => nz(t, .4, 250, 900, .8, .5),
+  roar: t => { for (const [f, v] of [[92, .5], [138, .35], [71, .5]]) { tn(t, 1.4, f * 1.25, f * .7, v, 'sawtooth'); } nz(t, 1.4, 900, 350, .8, .7); },
+  fall: t => { tn(t, 1.2, 180, 30, 1); nz(t, .8, 2500, 200, .7, .7); }, roll: t => nz(t, .3, 500, 1100, .8, .28), clear: t => { [220, 261.6, 329.6, 440].forEach((f, i) => tn(t + i * .16, 1.4, f, f, .16, 'triangle')); },
+  drum: t => tn(t, .4, 105, 42, .55), rim: t => nz(t, .05, 1700, 900, 2, .16),
   noto: t => { nz(t, .12, 3500, 6500, 4, .12); nz(t + .16, .03, 2400, 1800, 3, .4); }, draw: t => nz(t, .22, 3000, 8000, 6, .22),
 };
 export const play = n => { if (C && !sfx.mute && C.state === 'running') S[n](C.currentTime); };
+// 보스전 북소리
+let dt = 0, step = 0; export function drums(now, phase) { if (!C || sfx.mute || !phase) { dt = now; return; } const L = phase > 1 ? .2 : .27; while (dt < now) { dt += L; const i = step++ % 16; if ([0, 3, 6, 8, 11].includes(i) || (phase > 1 && [13, 14].includes(i))) play('drum'); else if (i % 2 === 0) play('rim'); } }

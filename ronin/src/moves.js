@@ -18,24 +18,26 @@ export const MOVES = {
   idle: { ko: '대기', dur: 5, loop: true, pose(P, t, s) { stand(P, t); s.lhand = 1; s.hat = .14 + .03 * Math.sin(t / 5 * 2 * Math.PI); } },
   walk: { ko: '걷기', ...loco('Walk_Loop', .92, { lhand: 1, hat: .14 }) },
   run: { ko: '달리기', ...loco('Sprint_Loop', .95, { lhand: 1, hat: 0, dust: .25 }) },
-  iai: { ko: '발도', hot: 1.2, free: 2.2, dur: 3.7, travel: end('Sword_Regular_A_Rec'), pose(P, t, s) {
+  iai: { ko: '발도', hot: 1.2, free: 1.42, dur: 3.7, travel: end('Sword_Regular_A_Rec'), pose(P, t, s) {
     stand(P, t); const low = sm(0, .4, t); scratch.sample('Crouch_Idle_Loop', t * .5, true); P.blend(scratch, low * .8); P.rotate(B.spine_01, euler(X, low * .12)); s.rgrip = sm(.05, .32, t); s.lhand = 1 - sm(1.0, 1.1, t); s.hat = .12 + .1 * low;
     const g = t - .95; if (g > 0) { scratch.sample('Sword_Regular_A', .05 + g * 1.05); if (g > .36) { const h = g - .36; if (h > .42) scratch.sample('Sword_Regular_A_Rec', h - .42); s.hat = .1; } P.blend(scratch, sm(0, .1, g)); s.dust = g < .45 ? 1 : 0; }
     draw(s, t, 1.08); if (t > 1.3) noto(s, t, 2.3); if (t > 2.65) { scratch.copy(P); stand(P, t); P.hip.add(this.travel); scratch.blend(P, sm(2.65, 3.2, t)); P.copy(scratch); } } },
-  combo: { ko: '연속 베기', hot: 0.32, free: 2.6, dur: 4.1, travel: end('Sword_Regular_Combo'), pose(P, t, s) {
+  combo: { ko: '연속 베기', hot: 0.32, free: 1.85, dur: 4.1, travel: end('Sword_Regular_Combo'), pose(P, t, s) {
     stand(P, t); s.rgrip = sm(0, .16, t); s.lhand = 1 - sm(.1, .25, t); const c = t - .12; if (c > 0) { scratch.sample('Sword_Regular_Combo', c); P.blend(scratch, sm(0, .12, c)); } s.dust = bump(.2, .25, 1.7, 1.8, t) * .5;
     draw(s, t, .2); if (t > 1) noto(s, t, 2.75); if (t > 2.6) { scratch.copy(P); stand(P, t); P.hip.add(this.travel); scratch.blend(P, sm(2.6, 3.2, t)); P.copy(scratch); } } },
-  cleave: { ko: '내려베기', hot: 0.5, free: 1.95, dur: 3.4, travel: new Vector3(0, 0, 0), pose(P, t, s) {
+  cleave: { ko: '내려베기', hot: 0.5, free: 1.45, dur: 3.4, travel: new Vector3(0, 0, 0), pose(P, t, s) {
     stand(P, t); s.rgrip = sm(.05, .3, t); s.lhand = 1 - sm(.3, .45, t); const c = t - .3; let u = c < .45 ? c * .8 : c < .8 ? .36 + (c - .45) * 1.25 : c < 1.1 ? .7975 + (c - .8) * .25 : .8725 + (c - 1.1); if (c > 0) { scratch.sample('Sword_Attack', u); P.blend(scratch, sm(0, .25, c)); } s.dust = bump(1.0, 1.05, 1.2, 1.25, t);
     draw(s, t, .38); s.two = bump(.5, .75, 1.7, 2.0, t); if (t > 1) noto(s, t, 2.0); const e = sm(1.7, 2.25, t); if (e > 0) { scratch.copy(P); stand(P, t); scratch.blend(P, e); P.copy(scratch); } } },
-  dash: { ko: '돌진 베기', hot: 0.32, free: 1.45, dur: 3.1, travel: end('Sword_Dash_RM'), pose(P, t, s) {
+  dash: { ko: '돌진 베기', hot: 0.32, free: 1.0, dur: 3.1, travel: end('Sword_Dash_RM'), pose(P, t, s) {
     stand(P, t); s.rgrip = sm(0, .18, t); s.lhand = 1 - sm(.1, .25, t); const c = t - .12; if (c > 0) { scratch.sample('Sword_Dash_RM', c); P.blend(scratch, sm(0, .12, c)); } s.dust = bump(.2, .25, .8, .9, t);
     draw(s, t, .2); if (t > .9) noto(s, t, 1.6); if (t > 1.45) { scratch.copy(P); stand(P, t); P.hip.add(this.travel); scratch.blend(P, sm(1.45, 1.95, t)); P.copy(scratch); } } },
-  block: { ko: '막기', hot: 0.28, free: 1.1, dur: 3.0, travel: new Vector3(0, 0, 0), pose(P, t, s) {
+  block: { ko: '막기', hot: 0.28, free: 0.55, dur: 3.0, travel: new Vector3(0, 0, 0), pose(P, t, s) {
     stand(P, t); s.rgrip = sm(0, .15, t); s.lhand = 1 - sm(.1, .3, t); const c = t - .1; if (c > 0) { scratch.sample('Sword_Block', c < .5 ? c : c < 1.1 ? .5 + (c - .5) * .5 : .8 + (c - 1.1)); P.blend(scratch, bump(0, .15, 1.35, 1.7, c)); }
     draw(s, t, .16); s.two = bump(.25, .4, 1.4, 1.6, t); if (t > .9) noto(s, t, 1.6); } },
   // 연속 베기를 1타·2타에서 멈췄을 때의 마무리
-  outA: rec('Sword_Regular_A_Rec', .45), outB: rec('Sword_Regular_B_Rec', .5),
-  hurt: { ko: '피격', free: .4, dur: 1.0, travel: new Vector3(0, 0, 0), pose(P, t, s) { stand(P, t); s.lhand = 1 - .8 * bump(0, .06, .3, .6, t); scratch.sample('Hit_Head', Math.min(t * 1.1, .43)); P.blend(scratch, bump(0, .04, .25, .6, t)); const k = bump(0, .07, .2, .75, t); P.rotate(B.spine_01, euler(X, -.28 * k)); P.hip.z -= .07 * k; s.hat = .14 - .25 * k; } },
+  outA: rec('Sword_Regular_A_Rec', .14), outB: rec('Sword_Regular_B_Rec', .16),
+  roll: { ko: '구르기', dur: .74, free: .56, travel: new Vector3(0, 0, 2.9), pose(P, t, s) { const k = t / .74; P.sample('Roll', .06 + k * 1.2); P.hip.x = 0; P.hip.z = -.05; s.move.set(0, 0, 2.9 * (1 - (1 - k) ** 1.7)); s.dust = k > .15 && k < .7 ? .7 : 0; s.hat = 0; } },
+  down: { hidden: true, dur: 2.0, free: 1.75, travel: new Vector3(0, 0, -1.6), pose(P, t, s) { if (t < .72) P.sample('Hit_Knockback', .05 + t * 1.08); else P.sample('LayToIdle', (t - .72) * 1.3); s.move.set(0, 0, -1.6 * sm(0, .7, t)); s.dust = t > .3 && t < .5 ? 1 : 0; } },
+  hurt: { ko: '피격', free: .28, dur: 1.0, travel: new Vector3(0, 0, 0), pose(P, t, s) { stand(P, t); s.lhand = 1 - .8 * bump(0, .06, .3, .6, t); scratch.sample('Hit_Head', Math.min(t * 1.1, .43)); P.blend(scratch, bump(0, .04, .25, .6, t)); const k = bump(0, .07, .2, .75, t); P.rotate(B.spine_01, euler(X, -.28 * k)); P.hip.z -= .07 * k; s.hat = .14 - .25 * k; } },
   death: { ko: '쓰러짐', dur: 3.4, travel: new Vector3(0, 0, 0), pose(P, t, s) { stand(P, t); scratch.sample('Death01', t); P.blend(scratch, sm(0, .2, t)); s.lhand = 1 - sm(0, .3, t); s.dust = bump(1.1, 1.15, 1.3, 1.35, t); } },
 };
